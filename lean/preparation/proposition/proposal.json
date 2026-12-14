@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "It is easy to show that if p, p+2, p+6 and p+8 are all prime (a prime quadruple as defined in A007530, which lists the values of p) with x=p(p+8), x+12=(p+2)(p+6), then x is in the sequence.",
+      "id": "source-1",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : ℕ, a056777PrimeQuartet p → a056777Member (p * (p + 8))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-930fa5e18e7cc1bd6c5ebf2dab09b17c167a32cc",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the sufficient direction using distinct prime factors on both sides of the shift.",
+      "credit": "Jud McCranie stated the construction in the frozen OEIS comment.",
+      "motivation": "Compare composite jump solutions with the arithmetic descriptions in the frozen sequence.",
+      "statement": "If $p$, $p+2$, $p+6$, and $p+8$ are prime, then $p(p+8)$ belongs to the sequence.",
+      "title": "Prime quadruplets give simultaneous arithmetic jumps"
+    },
+    "zh": {
+      "contribution": "形式化充分性方向，并保留平移两端的互异素因子。",
+      "credit": "按固定数列及所引论文标注原作者和后续研究者。",
+      "motivation": "核对固定数列中的合数跳跃条件及其算术描述。",
+      "statement": "若 $p$、$p+2$、$p+6$ 和 $p+8$ 均为素数，则 $p(p+8)$ 属于此数列。",
+      "title": "素数四元组产生双算术函数跳跃"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-025756-2691-PrimeQuadrupletsGiveSimultaneousArithmeticJumps",
+  "review_scope": {
+    "boundary_cases": "The primality conditions exclude two and three and ensure the two semiprimes have distinct factors.",
+    "correspondence": {
+      "conclusion": "Formalize the sufficient direction using distinct prime factors on both sides of the shift.",
+      "correspondence": "The target applies the member and prime-quadruplet predicates to the exact quantified range in the cited passage.",
+      "definitions": "The member predicate combines compositeness and both exact jump equations.",
+      "hypotheses": "Every natural starting value of a prime quadruplet is allowed.",
+      "reviewer": "site-review-uY4bSGrBqLFcCsLtw3oWvrn-dDQyxQM-7zwbOJqiFsw",
+      "scope": "The primality conditions exclude two and three and ensure the two semiprimes have distinct factors.",
+      "source_statement": "Formalize the sufficient direction using distinct prime factors on both sides of the shift."
+    },
+    "dependencies": "Uses Mathlib’s natural-number totient, positive divisors, primality and sums.",
+    "domains": "Every natural starting value of a prime quadruplet is allowed.",
+    "nonvacuity": "The starting prime five gives the term sixty-five.",
+    "preparer": "site-publication-930fa5e18e7cc1bd6c5ebf2dab09b17c167a32cc",
+    "reviewer": "site-review-uY4bSGrBqLFcCsLtw3oWvrn-dDQyxQM-7zwbOJqiFsw",
+    "source_sha256": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667",
+    "target_digest": "a75bca26072b6be913eba62f40154641e29cfcb72dcef1914af4f2775e4d2ce1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jud McCranie"
+    ],
+    "locator": "McCranie comment, line 6, construction from four primes",
+    "path": "README.md",
+    "prior_credit": "Jud McCranie stated the construction in the frozen OEIS comment.",
+    "revision": "930fa5e18e7cc1bd6c5ebf2dab09b17c167a32cc",
+    "sha256": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667"
+  },
+  "source_digest": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667",
+  "sources": {
+    "README.md": {
+      "sha256": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Totient\nimport Mathlib.NumberTheory.Divisors\n\nopen scoped BigOperators\n\ndef a056777Sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d\n\ndef a056777Member (n : ℕ) : Prop :=\n  1 < n ∧ ¬ n.Prime ∧ (n + 12).totient = n.totient + 12 ∧\n  a056777Sigma (n + 12) = a056777Sigma n + 12\n\ndef a056777PrimeQuartet (p : ℕ) : Prop :=\n  p.Prime ∧ (p + 2).Prime ∧ (p + 6).Prime ∧ (p + 8).Prime\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, a056777PrimeQuartet p → a056777Member (p * (p + 8))\n",
+    "state": "preparing",
+    "target_digest": "a75bca26072b6be913eba62f40154641e29cfcb72dcef1914af4f2775e4d2ce1"
+  },
+  "target_id": "proposition"
+}
