@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "起点小于二时不为素数。二使第二项为四，三使第三项为九。第一个可行起点是五。",
+      "clause": "source-1",
+      "conclusion": "要求外侧乘积满足两条跳跃等式并为合数。位移十二后的内侧素数乘积可由原式直接展开得到。",
+      "definitions": "四元组的四个偏移和原文一致。成员谓词要求合数以及欧拉函数和正因数和各自恰增加十二。",
+      "dependencies": "互异素数的乘积使用 Nat.totient_mul 与 Nat.totient_prime。正因数恰好是两个素因子、它们的乘积和一。",
+      "hypotheses": "四个素数假设完整保留。自然数定义使任意两不同偏移对应不同数。乘积的另一对素因子由展开恒等式得到。",
+      "nonvacuity": "起点五产生素数五、七、十一和十三，外侧乘积六十五的两个算术函数已独立逐因数复核。",
+      "quantifiers": "任意自然数都可以作为起始值，只要四个指定的平移均为素数。结论固定为该起始值产生的外侧素数乘积。",
+      "scope_and_credit": "这是 Jud McCranie 在固定 OEIS 条目第六行的充分性命题。Choudhury 与 Wei 第四版定理 2.2 的反向证明同一结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ccff16a2d7a7872c30cea2f19a556ae0af8fdaeeb5c4a49f5ac5ab62207b00b",
+  "repository": "lean4human/L4H-20261214-025756-2691-PrimeQuadrupletsGiveSimultaneousArithmeticJumps",
+  "reviewer_operation": "site-review-uY4bSGrBqLFcCsLtw3oWvrn-dDQyxQM-7zwbOJqiFsw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对固定版第六行的前句与第五行的数列定义。四个素数偏移、指定乘积、两条跳跃等式及合数要求在目标中都有对应，后续定理也提供同一充分性论证。",
+  "source_digest": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667",
+  "target_id": "proposition"
+}

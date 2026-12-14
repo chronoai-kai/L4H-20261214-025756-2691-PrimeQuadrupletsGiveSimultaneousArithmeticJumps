@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "a75bca26072b6be913eba62f40154641e29cfcb72dcef1914af4f2775e4d2ce1",
-      "source": {
-        "revision": "930fa5e18e7cc1bd6c5ebf2dab09b17c167a32cc",
-        "path": "README.md",
-        "sha256": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667",
-        "authors": [
-          "Jud McCranie"
-        ],
-        "locator": "McCranie comment, line 6, construction from four primes",
-        "prior_credit": "Jud McCranie stated the construction in the frozen OEIS comment."
-      },
       "reading": {
         "en": {
           "statement": "If $p$, $p+2$, $p+6$, and $p+8$ are prime, then $p(p+8)$ belongs to the sequence.",
@@ -35,7 +23,43 @@
           "title": "素数四元组产生双算术函数跳跃",
           "value": "形式化充分性方向，并保留平移两端的互异素因子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The primality conditions exclude two and three and ensure the two semiprimes have distinct factors.",
+        "correspondence": {
+          "conclusion": "Formalize the sufficient direction using distinct prime factors on both sides of the shift.",
+          "correspondence": "The target applies the member and prime-quadruplet predicates to the exact quantified range in the cited passage.",
+          "definitions": "The member predicate combines compositeness and both exact jump equations.",
+          "hypotheses": "Every natural starting value of a prime quadruplet is allowed.",
+          "reviewer": "site-review-uY4bSGrBqLFcCsLtw3oWvrn-dDQyxQM-7zwbOJqiFsw",
+          "scope": "The primality conditions exclude two and three and ensure the two semiprimes have distinct factors.",
+          "source_statement": "Formalize the sufficient direction using distinct prime factors on both sides of the shift."
+        },
+        "dependencies": "Uses Mathlib’s natural-number totient, positive divisors, primality and sums.",
+        "domains": "Every natural starting value of a prime quadruplet is allowed.",
+        "evidence": {
+          "audit_sha256": "8306f12493bb2ceff83077368ca1c443a63a2e69660e797421451b4660f2a950",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ccff16a2d7a7872c30cea2f19a556ae0af8fdaeeb5c4a49f5ac5ab62207b00b"
+        },
+        "nonvacuity": "The starting prime five gives the term sixty-five.",
+        "preparer": "site-publication-930fa5e18e7cc1bd6c5ebf2dab09b17c167a32cc",
+        "reviewer": "site-review-uY4bSGrBqLFcCsLtw3oWvrn-dDQyxQM-7zwbOJqiFsw",
+        "source_sha256": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667",
+        "target_digest": "a75bca26072b6be913eba62f40154641e29cfcb72dcef1914af4f2775e4d2ce1"
+      },
+      "source": {
+        "authors": [
+          "Jud McCranie"
+        ],
+        "locator": "McCranie comment, line 6, construction from four primes",
+        "path": "README.md",
+        "prior_credit": "Jud McCranie stated the construction in the frozen OEIS comment.",
+        "revision": "930fa5e18e7cc1bd6c5ebf2dab09b17c167a32cc",
+        "sha256": "ca7b6fc22746ad6994a0763347e974480b63d1c767e4acb932c0f1bcad255667"
+      },
+      "state": "ready",
+      "target_digest": "a75bca26072b6be913eba62f40154641e29cfcb72dcef1914af4f2775e4d2ce1"
     }
   }
 }
